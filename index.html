@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSCO Holding - Global Business Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Premium gradient backgrounds */
+        .premium-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .dark-gradient {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+        }
+        
+        /* Glass morphism effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Premium animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(2deg); }
+            66% { transform: translateY(-15px) rotate(-1deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.8); }
+        }
+        
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating { animation: float 8s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .slide-up { animation: slide-up 0.8s ease-out; }
+        
+        /* Premium hover effects */
+        .premium-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .premium-hover:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Text effects */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Premium button styles */
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        /* Parallax effect */
+        .parallax {
+            transform: translateZ(0);
+            transition: transform 0.1s ease-out;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+        
+        /* Section spacing */
+        .section-padding {
+            padding: 120px 0;
+        }
+        
+        /* Navigation styles */
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(26, 26, 46, 0.9);
+        }
+        
+        /* Premium card styles */
+        .premium-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+        
+        .premium-card:hover {
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+        }
+        
+        /* Stats counter animation */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 80px 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 nav-blur transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Premium Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <svg width="50" height="50" viewBox="0 0 50 50" class="pulse-glow">
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea"/>
+                                    <stop offset="50%" style="stop-color:#764ba2"/>
+                                    <stop offset="100%" style="stop-color:#f093fb"/>
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                    <feMerge> 
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Outer ring -->
+                            <circle cx="25" cy="25" r="23" fill="none" stroke="url(#logoGradient)" stroke-width="2" opacity="0.3"/>
+                            
+                            <!-- Main circle -->
+                            <circle cx="25" cy="25" r="20" fill="url(#logoGradient)" filter="url(#glow)"/>
+                            
+                            <!-- Inner design -->
+                            <polygon points="25,10 35,20 25,30 15,20" fill="white" opacity="0.9"/>
+                            <circle cx="25" cy="25" r="3" fill="white"/>
+                            
+                            <!-- Company initials -->
+                            <text x="25" y="42" text-anchor="middle" fill="url(#logoGradient)" font-family="Inter" font-size="8" font-weight="800">MSCO</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-black text-white">MSCO</h1>
+                        <p class="text-xs text-gray-300 font-medium tracking-wider">HOLDING</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-purple-300 transition-all duration-300 font-medium">Home</a>
+                    <a href="#about" class="text-white hover:text-purple-300 transition-all duration-300 font-medium">About</a>
+                    <a href="#companies" class="text-white hover:text-purple-300 transition-all duration-300 font-medium">Portfolio</a>
+                    <a href="#contact" class="text-white hover:text-purple-300 transition-all duration-300 font-medium">Contact</a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="relative" id="langSwitcher">
+                        <button id="langBtn" class="glass text-white px-4 py-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-all duration-300 flex items-center space-x-2">
+                            <span id="currentLang">🇺🇸 EN</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="langDropdown" class="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-2xl min-w-[120px] hidden">
+                            <button onclick="switchLanguage('en')" class="w-full text-left px-4 py-3 text-gray-800 hover:bg-purple-50 rounded-t-xl transition-colors">🇺🇸 English</button>
+                            <button onclick="switchLanguage('id')" class="w-full text-left px-4 py-3 text-gray-800 hover:bg-purple-50 rounded-b-xl transition-colors">🇮🇩 Indonesian</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden mt-6 space-y-4">
+                <a href="#home" class="block text-white hover:text-purple-300 transition-colors py-2">Home</a>
+                <a href="#about" class="block text-white hover:text-purple-300 transition-colors py-2">About</a>
+                <a href="#companies" class="block text-white hover:text-purple-300 transition-colors py-2">Portfolio</a>
+                <a href="#contact" class="block text-white hover:text-purple-300 transition-colors py-2">Contact</a>
+                <div class="pt-4 border-t border-gray-600">
+                    <button onclick="switchLanguage('en')" class="block w-full text-left text-white py-2">🇺🇸 English</button>
+                    <button onclick="switchLanguage('id')" class="block w-full text-left text-white py-2">🇮🇩 Indonesian</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="dark-gradient min-h-screen flex items-center relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="floating absolute top-20 left-10 w-32 h-32 premium-gradient rounded-full"></div>
+            <div class="floating absolute top-40 right-20 w-24 h-24 gold-gradient rounded-full" style="animation-delay: -2s;"></div>
+            <div class="floating absolute bottom-32 left-1/4 w-40 h-40 premium-gradient rounded-full" style="animation-delay: -4s;"></div>
+            <div class="floating absolute bottom-20 right-10 w-28 h-28 gold-gradient rounded-full" style="animation-delay: -6s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10 pt-20">
+            <div class="slide-up">
+                <!-- Premium Badge -->
+                <div class="inline-flex items-center glass rounded-full px-6 py-3 mb-8 border border-white border-opacity-20">
+                    <div class="w-2 h-2 bg-green-400 rounded-full mr-3 animate-pulse"></div>
+                    <span class="text-white text-sm font-medium" data-en="🚀 Innovation • Excellence • Global Leadership" data-id="🚀 الابتكار • التميز • القيادة العالمية">🚀 Innovation • Excellence • Global Leadership</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+                    <span class="text-white">Building the</span><br>
+                    <span class="gradient-text" data-en="Future of Business" data-id="مستقبل الأعمال">Future of Business</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed font-light" data-en="MSCO Holding stands at the forefront of innovation, orchestrating a symphony of excellence across diverse industries. We don't just adapt to the future—we create it." data-id="تقف MSCO Holding في المقدمة للابتكار، تقود سيمفونية من التميز عبر صناعات متنوعة. نحن لا نتكيف مع المستقبل فحسب—بل نصنعه.">
+                    MSCO Holding stands at the forefront of innovation, orchestrating a symphony of excellence across diverse industries. We don't just adapt to the future—we create it.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+                    <button onclick="scrollToSection('about')" class="btn-premium text-white px-10 py-4 rounded-full text-lg font-bold hover:scale-105 transition-all duration-300 shadow-2xl" data-en="🌟 Discover Our Vision" data-id="🌟 اكتشف رؤيتنا">
+                        🌟 Discover Our Vision
+                    </button>
+                    <button onclick="scrollToSection('companies')" class="glass-dark text-white px-10 py-4 rounded-full text-lg font-bold hover:bg-white hover:bg-opacity-20 transition-all duration-300" data-en="⚡ Explore Portfolio" data-id="⚡ استكشف المحفظة">
+                        ⚡ Explore Portfolio
+                    </button>
+                </div>
+
+                <!-- Premium Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                    <div class="glass rounded-2xl p-6 premium-hover">
+                        <div class="text-4xl font-black text-white counter" data-target="15">0</div>
+                        <div class="text-purple-200 text-sm font-medium mt-2" data-en="Years of Excellence" data-id="سنوات من التميز">Years of Excellence</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 premium-hover">
+                        <div class="text-4xl font-black text-white counter" data-target="4">0</div>
+                        <div class="text-purple-200 text-sm font-medium mt-2" data-en="Industry Leaders" data-id="قادة الصناعة">Industry Leaders</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 premium-hover">
+                        <div class="text-4xl font-black text-white counter" data-target="500">0</div>
+                        <div class="text-purple-200 text-sm font-medium mt-2" data-en="Global Team" data-id="فريق عالمي">Global Team</div>
+                    </div>
+                    <div class="glass rounded-2xl p-6 premium-hover">
+                        <div class="text-4xl font-black text-white counter" data-target="1000">0</div>
+                        <div class="text-purple-200 text-sm font-medium mt-2" data-en="Success Stories" data-id="قصص نجاح">Success Stories</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-white relative">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-20 slide-up">
+                <div class="inline-block premium-gradient text-white px-6 py-2 rounded-full text-sm font-semibold mb-6">
+                    <span data-en="WHO WE ARE" data-id="من نحن">WHO WE ARE</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-6" data-en="Redefining Excellence" data-id="إعادة تعريف التميز">Redefining Excellence</h2>
+                <div class="w-24 h-1 premium-gradient mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Content -->
+                <div class="slide-up">
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8" data-en="Our Vision & Mission" data-id="رؤيتنا ومهمتنا">Our Vision & Mission</h3>
+                    
+                    <div class="space-y-6">
+                        <p class="text-lg text-gray-600 leading-relaxed" data-en="At MSCO Holding, we envision a world where innovation knows no boundaries. Our mission is to cultivate exceptional businesses that not only lead their respective industries but also contribute meaningfully to global progress." data-id="في MSCO Holding، نتصور عالماً حيث الابتكار لا يعرف حدوداً. مهمتنا هي رعاية أعمال استثنائية لا تقود صناعاتها فحسب، بل تساهم أيضاً بشكل مفيد في التقدم العالمي.">
+                            At MSCO Holding, we envision a world where innovation knows no boundaries. Our mission is to cultivate exceptional businesses that not only lead their respective industries but also contribute meaningfully to global progress.
+                        </p>
+                        
+                        <p class="text-lg text-gray-600 leading-relaxed" data-en="Through strategic investments, cutting-edge technology, and an unwavering commitment to excellence, we transform ambitious visions into market-leading realities." data-id="من خلال الاستثمارات الاستراتيجية والتكنولوجيا المتطورة والالتزام الثابت بالتميز، نحول الرؤى الطموحة إلى حقائق رائدة في السوق.">
+                            Through strategic investments, cutting-edge technology, and an unwavering commitment to excellence, we transform ambitious visions into market-leading realities.
+                        </p>
+                    </div>
+
+                    <!-- Core Values -->
+                    <div class="grid grid-cols-3 gap-4 mt-12">
+                        <div class="text-center p-4 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50">
+                            <div class="text-2xl mb-2">🎯</div>
+                            <div class="font-bold text-gray-800 text-sm" data-en="Innovation" data-id="الابتكار">Innovation</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50">
+                            <div class="text-2xl mb-2">🤝</div>
+                            <div class="font-bold text-gray-800 text-sm" data-en="Partnership" data-id="الشراكة">Partnership</div>
+                        </div>
+                        <div class="text-center p-4 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50">
+                            <div class="text-2xl mb-2">🌟</div>
+                            <div class="font-bold text-gray-800 text-sm" data-en="Excellence" data-id="التميز">Excellence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Stats Card -->
+                <div class="slide-up">
+                    <div class="premium-card rounded-3xl p-8 premium-hover">
+                        <div class="text-center mb-8">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-2" data-en="Global Impact" data-id="التأثير العالمي">Global Impact</h4>
+                            <p class="text-gray-600" data-en="Numbers that speak volumes" data-id="أرقام تتحدث بوضوح">Numbers that speak volumes</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-4 bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl text-white">
+                                <div class="text-3xl font-black counter" data-target="15">0</div>
+                                <div class="text-purple-100 text-sm mt-1" data-en="Years Leading" data-id="سنوات الريادة">Years Leading</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl text-white">
+                                <div class="text-3xl font-black counter" data-target="4">0</div>
+                                <div class="text-blue-100 text-sm mt-1" data-en="Companies" data-id="شركات">Companies</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-to-br from-purple-600 to-pink-500 rounded-2xl text-white">
+                                <div class="text-3xl font-black counter" data-target="500">0</div>
+                                <div class="text-purple-100 text-sm mt-1" data-en="Team Members" data-id="أعضاء الفريق">Team Members</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl text-white">
+                                <div class="text-3xl font-black counter" data-target="1000">0</div>
+                                <div class="text-pink-100 text-sm mt-1" data-en="Success Stories" data-id="قصص نجاح">Success Stories</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Companies Portfolio Section -->
+    <section id="companies" class="section-padding bg-gradient-to-br from-gray-50 to-purple-50">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-20 slide-up">
+                <div class="inline-block premium-gradient text-white px-6 py-2 rounded-full text-sm font-semibold mb-6">
+                    <span data-en="OUR PORTFOLIO" data-id="محفظتنا">OUR PORTFOLIO</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-6" data-en="Industry Leaders" data-id="قادة الصناعة">Industry Leaders</h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed" data-en="Each company in our portfolio represents excellence in its field, driven by innovation and powered by our shared vision of transforming industries." data-id="كل شركة في محفظتنا تمثل التميز في مجالها، مدفوعة بالابتكار ومدعومة برؤيتنا المشتركة لتحويل الصناعات.">
+                    Each company in our portfolio represents excellence in its field, driven by innovation and powered by our shared vision of transforming industries.
+                </p>
+            </div>
+
+            <!-- Companies Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <!-- MSCO Tarim Indonesia -->
+                <div class="premium-card rounded-3xl p-8 premium-hover slide-up group">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 to-green-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            🏪
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">MSCO Tarim Indonesia</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4" data-en="Leading the transformation of global trade through innovative import-export solutions, strategic partnerships, and cutting-edge logistics networks across Southeast Asia and beyond." data-id="قيادة تحول التجارة العالمية من خلال حلول الاستيراد والتصدير المبتكرة والشراكات الاستراتيجية وشبكات اللوجستيات المتطورة عبر جنوب شرق آسيا وما بعدها.">
+                                Leading the transformation of global trade through innovative import-export solutions, strategic partnerships, and cutting-edge logistics networks across Southeast Asia and beyond.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">Global Trade</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Logistics</span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Distribution</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MSCO Creative -->
+                <div class="premium-card rounded-3xl p-8 premium-hover slide-up group">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            🎨
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">MSCO Creative</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4" data-en="Revolutionizing brand experiences through data-driven marketing strategies, immersive digital campaigns, and creative excellence that resonates across cultures and markets." data-id="ثورة في تجارب العلامات التجارية من خلال استراتيجيات التسويق المدفوعة بالبيانات والحملات الرقمية الغامرة والتميز الإبداعي الذي يتردد صداه عبر الثقافات والأسواق.">
+                                Revolutionizing brand experiences through data-driven marketing strategies, immersive digital campaigns, and creative excellence that resonates across cultures and markets.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Digital Marketing</span>
+                                <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">Brand Strategy</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Creative Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MSCO Green -->
+                <div class="premium-card rounded-3xl p-8 premium-hover slide-up group">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            🌱
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">MSCO Green</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4" data-en="Pioneering sustainable agriculture through precision farming, biotechnology innovations, and eco-friendly practices that ensure food security while protecting our planet's future." data-id="ريادة الزراعة المستدامة من خلال الزراعة الدقيقة وابتكارات التكنولوجيا الحيوية والممارسات الصديقة للبيئة التي تضمن الأمن الغذائي مع حماية مستقبل كوكبنا.">
+                                Pioneering sustainable agriculture through precision farming, biotechnology innovations, and eco-friendly practices that ensure food security while protecting our planet's future.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Sustainable Agriculture</span>
+                                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium">Biotechnology</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Eco Solutions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MSCO Industrial -->
+                <div class="premium-card rounded-3xl p-8 premium-hover slide-up group">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            🏭
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">MSCO Industrial</h3>
+                            <p class="text-gray-600 leading-relaxed mb-4" data-en="Driving industrial transformation through advanced manufacturing technologies, AI-powered automation systems, and smart factory solutions that define the future of production." data-id="قيادة التحول الصناعي من خلال تقنيات التصنيع المتقدمة وأنظمة الأتمتة المدعومة بالذكاء الاصطناعي وحلول المصانع الذكية التي تحدد مستقبل الإنتاج.">
+                                Driving industrial transformation through advanced manufacturing technologies, AI-powered automation systems, and smart factory solutions that define the future of production.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm font-medium">Manufacturing</span>
+                                <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Automation</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Smart Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding dark-gradient relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="floating absolute top-10 left-10 w-40 h-40 premium-gradient rounded-full"></div>
+            <div class="floating absolute bottom-20 right-20 w-32 h-32 gold-gradient rounded-full" style="animation-delay: -3s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-20 slide-up">
+                <div class="inline-block glass text-white px-6 py-2 rounded-full text-sm font-semibold mb-6">
+                    <span data-en="GET IN TOUCH" data-id="تواصل معنا">GET IN TOUCH</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-black text-white mb-6" data-en="Let's Create Together" data-id="لنبدع معاً">Let's Create Together</h2>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed" data-en="Ready to transform your vision into reality? Connect with our team of experts and discover how MSCO Holding can accelerate your success." data-id="مستعد لتحويل رؤيتك إلى واقع؟ تواصل مع فريق خبرائنا واكتشف كيف يمكن لـ MSCO Holding تسريع نجاحك.">
+                    Ready to transform your vision into reality? Connect with our team of experts and discover how MSCO Holding can accelerate your success.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Information -->
+                <div class="slide-up">
+                    <h3 class="text-3xl font-bold text-white mb-8" data-en="Connect With Us" data-id="تواصل معنا">Connect With Us</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="glass rounded-2xl p-6 premium-hover">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 premium-gradient rounded-xl flex items-center justify-center text-white text-xl">
+                                    📍
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1" data-en="Global Headquarters" data-id="المقر الرئيسي العالمي">Global Headquarters</h4>
+                                    <p class="text-gray-300">Jl Kalisari 3, Ruko 32A<br>Surabaya, Indonesia</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="glass rounded-2xl p-6 premium-hover">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center text-white text-xl">
+                                    📱
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1" data-en="WhatsApp Business" data-id="واتساب الأعمال">WhatsApp Business</h4>
+                                    <a href="https://wa.me/62811171741" target="_blank" rel="noopener noreferrer" class="text-green-400 hover:text-green-300 font-medium transition-colors">+62 811 171 741</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="glass rounded-2xl p-6 premium-hover">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-white text-xl">
+                                    ✉️
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white mb-1" data-en="Email Address" data-id="البريد الإلكتروني">Email Address</h4>
+                                    <p class="text-gray-300">info@mscoholding.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="slide-up">
+                    <div class="glass rounded-3xl p-8">
+                        <h3 class="text-2xl font-bold text-white mb-6" data-en="Send us a Message" data-id="أرسل لنا رسالة">Send us a Message</h3>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-white font-medium mb-2" data-en="Full Name" data-id="الاسم الكامل">Full Name</label>
+                                    <input type="text" class="w-full px-4 py-3 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-xl text-white placeholder-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" data-placeholder-en="Enter your full name" data-placeholder-id="أدخل اسمك الكامل" placeholder="Enter your full name">
+                                </div>
+                                <div>
+                                    <label class="block text-white font-medium mb-2" data-en="Email Address" data-id="البريد الإلكتروني">Email Address</label>
+                                    <input type="email" class="w-full px-4 py-3 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-xl text-white placeholder-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" data-placeholder-en="Enter your email" data-placeholder-id="أدخل بريدك الإلكتروني" placeholder="Enter your email">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-white font-medium mb-2" data-en="Subject" data-id="الموضوع">Subject</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-xl text-white placeholder-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" data-placeholder-en="Message subject" data-placeholder-id="موضوع الرسالة" placeholder="Message subject">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-white font-medium mb-2" data-en="Message" data-id="الرسالة">Message</label>
+                                <textarea rows="5" class="w-full px-4 py-3 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-xl text-white placeholder-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none" data-placeholder-en="Tell us about your project or inquiry..." data-placeholder-id="أخبرنا عن مشروعك أو استفسارك..." placeholder="Tell us about your project or inquiry..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full btn-premium text-white py-4 px-8 rounded-xl font-bold text-lg hover:scale-105 transition-all duration-300 shadow-2xl" data-en="🚀 Send Message" data-id="🚀 إرسال الرسالة">
+                                🚀 Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <svg width="40" height="40" viewBox="0 0 50 50" class="pulse-glow">
+                            <defs>
+                                <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea"/>
+                                    <stop offset="50%" style="stop-color:#764ba2"/>
+                                    <stop offset="100%" style="stop-color:#f093fb"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="25" cy="25" r="20" fill="url(#footerLogoGradient)"/>
+                            <polygon points="25,10 35,20 25,30 15,20" fill="white" opacity="0.9"/>
+                            <circle cx="25" cy="25" r="3" fill="white"/>
+                            <text x="25" y="42" text-anchor="middle" fill="url(#footerLogoGradient)" font-family="Inter" font-size="8" font-weight="800">MSCO</text>
+                        </svg>
+                        <div>
+                            <h3 class="text-2xl font-black">MSCO Holding</h3>
+                            <p class="text-gray-400 text-sm">Building Tomorrow's Leaders</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed max-w-md" data-en="Transforming industries through innovation, excellence, and strategic vision. Join us in shaping the future of business." data-id="تحويل الصناعات من خلال الابتكار والتميز والرؤية الاستراتيجية. انضم إلينا في تشكيل مستقبل الأعمال.">
+                        Transforming industries through innovation, excellence, and strategic vision. Join us in shaping the future of business.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6" data-en="Quick Links" data-id="روابط سريعة">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-colors" data-en="Home" data-id="الرئيسية">Home</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors" data-en="About Us" data-id="من نحن">About Us</a></li>
+                        <li><a href="#companies" class="text-gray-300 hover:text-white transition-colors" data-en="Portfolio" data-id="المحفظة">Portfolio</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors" data-en="Contact" data-id="اتصل بنا">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6" data-en="Follow Us" data-id="تابعنا">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform">
+                            <span class="text-lg">📘</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-500 rounded-xl flex items-center justify-center hover:scale-110 transition-transform">
+                            <span class="text-lg">🐦</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center hover:scale-110 transition-transform">
+                            <span class="text-lg">💼</span>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gradient-to-br from-pink-500 to-purple-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform">
+                            <span class="text-lg">📷</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p class="text-gray-400">© 2024 MSCO Holding. <span data-en="All rights reserved. Crafted with excellence." data-id="جميع الحقوق محفوظة. صُنع بتميز.">All rights reserved. Crafted with excellence.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'en';
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnimations();
+            initializeNavigation();
+            initializeCounters();
+            initializeScrollEffects();
+        });
+
+        // Navigation functionality
+        function initializeNavigation() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Language switcher
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            
+            langBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                langDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                langDropdown.classList.add('hidden');
+            });
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+                } else {
+                    navbar.style.background = 'rgba(26, 26, 46, 0.9)';
+                }
+            });
+        }
+
+        // Language switching
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            const elements = document.querySelectorAll('[data-en][data-id]');
+            
+            elements.forEach(element => {
+                if (lang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                } else if (lang === 'id') {
+                    element.textContent = element.getAttribute('data-id');
+                }
+            });
+
+            // Update placeholders
+            const placeholderElements = document.querySelectorAll('[data-placeholder-en][data-placeholder-id]');
+            placeholderElements.forEach(element => {
+                if (lang === 'en') {
+                    element.placeholder = element.getAttribute('data-placeholder-en');
+                } else if (lang === 'id') {
+                    element.placeholder = element.getAttribute('data-placeholder-id');
+                }
+            });
+
+            // Update language button
+            const currentLangBtn = document.getElementById('currentLang');
+            if (lang === 'en') {
+                currentLangBtn.textContent = '🇺🇸 EN';
+            } else if (lang === 'id') {
+                currentLangBtn.textContent = '🇮🇩 ID';
+            }
+
+            document.getElementById('langDropdown').classList.add('hidden');
+        }
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Add smooth scrolling to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function initializeCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px'
+            };
+
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        animateCounter(counter, target);
+                        counterObserver.unobserve(counter);
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+        }
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (target >= 1000 ? '+' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (target >= 1000 ? '+' : '');
+                }
+            }, 20);
+        }
+
+        // Scroll animations
+        function initializeScrollEffects() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const scrollObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.slide-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(60px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                scrollObserver.observe(el);
+            });
+        }
+
+        // Parallax effect for mouse movement
+        function initializeAnimations() {
+            document.addEventListener('mousemove', function(e) {
+                const parallaxElements = document.querySelectorAll('.parallax');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+
+                parallaxElements.forEach(el => {
+                    const speed = el.dataset.speed || 0.5;
+                    const xPos = (x - 0.5) * speed * 50;
+                    const yPos = (y - 0.5) * speed * 50;
+                    el.style.transform = `translate(${xPos}px, ${yPos}px)`;
+                });
+            });
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const subject = this.querySelectorAll('input[type="text"]')[1].value;
+            const message = this.querySelector('textarea').value;
+            
+            if (!name || !email || !subject || !message) {
+                const alertMsg = currentLanguage === 'en' ? 
+                    'Please fill in all required fields' : 
+                    'يرجى ملء جميع الحقول المطلوبة';
+                alert(alertMsg);
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                const alertMsg = currentLanguage === 'en' ? 
+                    'Please enter a valid email address' : 
+                    'يرجى إدخال عنوان بريد إلكتروني صحيح';
+                alert(alertMsg);
+                return;
+            }
+            
+            const successMsg = currentLanguage === 'en' ? 
+                'Thank you for your message! We will get back to you within 24 hours.' : 
+                'شكراً لك على رسالتك! سنعود إليك خلال 24 ساعة.';
+            alert(successMsg);
+            
+            this.reset();
+        });
+
+        // Performance optimizations
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Optimized scroll handler
+        const optimizedScrollHandler = debounce(function() {
+            // Handle scroll-based animations here
+        }, 10);
+
+        window.addEventListener('scroll', optimizedScrollHandler);
+
+        // Preload critical resources
+        function preloadResources() {
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap';
+            link.as = 'style';
+            document.head.appendChild(link);
+        }
+
+        preloadResources();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'988e2545a28a0fad',t:'MTc1OTUxMjM5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
